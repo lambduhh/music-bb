@@ -30,4 +30,8 @@
 
   playlist-tracks
   {:doc "Show tracks in a playlist. Usage: bb playlist-tracks --name \"wompy\""
-   :task (exec 'music-bb.analysis/playlist-tracks)}}}
+   :task (exec 'music-bb.analysis/playlist-tracks)}
+
+  fetch-lyrics
+  {:doc "Fetch and cache lyrics for tracks. Usage: bb fetch-lyrics [--all] [--genre Rap]"
+   :task (exec 'music-bb.lyrics.attach/fetch-lyrics-cli)}}}
