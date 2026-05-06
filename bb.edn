@@ -1,0 +1,33 @@
+{:paths ["src"]
+ :deps {org.clojure/data.xml {:mvn/version "0.2.0-alpha9"}
+        org.clojure/data.csv {:mvn/version "1.1.0"}}
+ :tasks
+ {:requires ([babashka.fs :as fs])
+
+  parse-rekordbox
+  {:doc "Parse rekordbox.xml → EDN. Usage: bb parse-rekordbox [path/to/rekordbox.xml]"
+   :task (exec 'music-bb.rekordbox/parse-and-save!)}
+
+  stats
+  {:doc "Print collection stats from parsed EDN"
+   :task (exec 'music-bb.analysis/print-stats)}
+
+  artists
+  {:doc "List all artists with track counts"
+   :task (exec 'music-bb.analysis/list-artists)}
+
+  by-bpm
+  {:doc "Filter tracks by BPM range. Usage: bb by-bpm --min 80 --max 120"
+   :task (exec 'music-bb.analysis/by-bpm)}
+
+  by-key
+  {:doc "Filter tracks by musical key. Usage: bb by-key --key 9A"
+   :task (exec 'music-bb.analysis/by-key)}
+
+  playlists
+  {:doc "List all playlists"
+   :task (exec 'music-bb.analysis/list-playlists)}
+
+  playlist-tracks
+  {:doc "Show tracks in a playlist. Usage: bb playlist-tracks --name \"wompy\""
+   :task (exec 'music-bb.analysis/playlist-tracks)}}}
