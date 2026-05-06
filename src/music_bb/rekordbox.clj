@@ -3,24 +3,22 @@
    Preserves: tracks, tempos, cue points, and playlist hierarchy."
   (:require [clojure.java.io :as io]
             [clojure.string :as str]
-            [clojure.edn :as edn]))
+            [clojure.data.xml :as xml]))
 
 ;; ---------------------------------------------------------------------------
-;; XML parsing (using built-in babashka xml support)
+;; XML parsing
 ;; ---------------------------------------------------------------------------
 
-(defn- parse-xml [path]
-  (with-open [rdr (io/reader path)]
-    (clojure.data.xml/parse rdr)))
+(defn- realize-element
+  "Recursively realize all lazy content in an XML element."
+  [el]
+  (if (instance? clojure.data.xml.node.Element el)
+    (assoc el :content (mapv realize-element (:content el)))
+    el))
 
-;; We avoid the dep and use bb's built-in — but data.xml alpha may not
-;; be on the bb classpath. Fall back to babashka.xml if needed.
 (defn- safe-parse-xml [path]
-  (try
-    ;; babashka has clojure.xml/parse built in
-    (clojure.xml/parse (io/input-stream path))
-    (catch Exception _
-      (throw (ex-info "Could not parse XML" {:path path})))))
+  (with-open [rdr (io/reader path)]
+    (realize-element (xml/parse rdr))))
 
 ;; ---------------------------------------------------------------------------
 ;; Attribute helpers

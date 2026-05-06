@@ -91,9 +91,10 @@
     (println)
     (println "--- BPM Distribution ---")
     (doseq [[bucket ts] (bpm-histogram tracks)]
-      (println (format "  %3d-%3d BPM: %4d tracks  %s"
-                       bucket (+ bucket 4) (count ts)
-                       (apply str (repeat (min 60 (quot (count ts) 5)) "█")))))
+      (let [b (long bucket)]
+        (println (format "  %3d-%3d BPM: %4d tracks  %s"
+                         b (+ b 4) (count ts)
+                         (apply str (repeat (min 60 (quot (count ts) 5)) "█"))))))
     (println)
     (println "--- Top 15 Keys ---")
     (doseq [[k cnt] (take 15 (key-distribution tracks))]
